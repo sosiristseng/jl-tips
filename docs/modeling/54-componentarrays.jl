@@ -66,11 +66,12 @@ lotka_sol = solve(lotka_prob, Tsit5())
 lotka_sol(1.0).x
 
 # ## Update a subset of the elements in ComponentArrays
+# Useful in Optimization.jl workflow
 using ForwardDiff
 newval = ForwardDiff.Dual(3.0, 1.0)
 v = ComponentVector(a = 1.0, b = 2.0, c = 3.0)
 
-# This will throw an error because the new value has a different type than the existing values
+# This will throw an error because the new value has a different type from the existing values
 try
     ComponentVector(v; a = newval)
 catch e
