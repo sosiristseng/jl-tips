@@ -6,7 +6,7 @@ Solutions to the first 29 [Project Euler](https://projecteuler.net/) problems (p
 Two packages are required:
 
 - [Primes.jl](https://github.com/JuliaMath/Primes.jl) provides `isprime` and `factor`, which are no longer part of Base as of Julia 1.13.
-- [Combinatorics.jl](https://github.com/JuliaCollections/Combinatorics.jl) provides `nthperm`.
+- [Combinatorics.jl](https://github.com/JuliaMath/Combinatorics.jl) provides `nthperm`.
 
 Problems 67 and 22 read data files from [projecteuler.net](https://projecteuler.net/), which are downloaded on demand with `Downloads.jl` (a standard library).
 
