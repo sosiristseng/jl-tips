@@ -29,3 +29,5 @@
 
 - [Symbolics.jl](https://github.com/JuliaSymbolics/Symbolics.jl) : A symbolic calculation package.
 - [NonlinearSolve.jl](https://github.com/SciML/NonlinearSolve.jl) : Solving nonlinear equations.
+- [TaylorSeries.jl](https://github.com/JuliaTaylorseries/TaylorSeries.jl) : Arithmetic of truncated power series (Taylor models).
+- [TaylorIntegration.jl](https://github.com/JuliaTaylorseries/TaylorIntegration.jl) : Taylor method integrators for ODEs.
