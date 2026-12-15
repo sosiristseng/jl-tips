@@ -1,7 +1,7 @@
 #===
 # Taylor models: machine-precision ODE integration
 
-[TaylorSeries.jl](https://github.com/JuliaTaylorseries/TaylorSeries.jl) implements arithmetic on truncated power series. Treating the *solution* of an ODE as a power series in time gives the **Taylor method**: the equations of motion become a recursion for the Taylor coefficients, and each step evaluates that polynomial ("jet") to march forward. Because the local Taylor polynomial converges fast, steps can be large while the accuracy stays at machine precision.
+[TaylorSeries.jl](https://github.com/JuliaDiff/TaylorSeries.jl) implements arithmetic on truncated power series. Treating the *solution* of an ODE as a power series in time gives the **Taylor method**: the equations of motion become a recursion for the Taylor coefficients, and each step evaluates that polynomial ("jet") to march forward. Because the local Taylor polynomial converges fast, steps can be large while the accuracy stays at machine precision.
 
 This is a modernization of [a notebook by lbenet](https://gist.github.com/lbenet/616fa81f3c12c9cfcf97) (2016), which used the old `Taylor{T}` type. The integration below reproduces its step sizes *exactly* with the current `Taylor1` API.
 
@@ -160,7 +160,7 @@ fig2
 #===
 ## See also
 
-- [TaylorIntegration.jl](https://github.com/JuliaTaylorseries/TaylorIntegration.jl): production-ready Taylor-method integrators (jet steps derived by automatic differentiation, `taylorMethod`, events, sensitivities...), built on TaylorSeries.jl.
-- [TaylorModels.jl](https://github.com/JuliaTaylorseries/TaylorModels.jl): *rigorous* Taylor models with validated bounds.
+- [TaylorIntegration.jl](https://github.com/PerezHz/TaylorIntegration.jl): production-ready Taylor-method integrators (jet steps derived by automatic differentiation, `taylorMethod`, events, sensitivities...), built on TaylorSeries.jl.
+- [TaylorModels.jl](https://github.com/JuliaIntervals/TaylorModels.jl): *rigorous* Taylor models with validated bounds.
 - For long-time conservative dynamics without Taylor methods, use a symplectic integrator, e.g. `VerletIntegrator` from DifferentialEquations.jl.
 ===#
