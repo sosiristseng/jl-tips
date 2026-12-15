@@ -1,7 +1,7 @@
 #===
 # Project Euler
 
-Solutions to the first 29 [Project Euler](https://projecteuler.net/) problems (plus #50 and #67), modernized from a 2014-era notebook to Julia 1.13.
+Solutions to the first 29 [Project Euler](https://projecteuler.net/) problems (plus #50 and #67), modernized from a 2021-era notebook (https://github.com/heetbeet/project-euler-julia) to Julia 1.13.
 
 Two packages are required:
 
@@ -18,7 +18,7 @@ using Primes
 using Combinatorics
 
 #===
-#### Multiples of 3 and 5
+## Multiples of 3 and 5
 
 Problem 1
 ===#
@@ -44,7 +44,7 @@ end
 Mult3or5_below(999)
 
 #===
-#### Even Fibonacci numbers
+## Even Fibonacci numbers
 
 Problem 2
 ===#
@@ -63,7 +63,7 @@ function SumFibEvens_below(num)
     fib_num = 1
     fib_sum = 0
     answer = 0
-    
+
     while fib_sum < num
         fib_sum = fib_num_prev + fib_num
         fib_num_prev = fib_num
@@ -79,7 +79,7 @@ end
 SumFibEvens_below(4000000)
 
 #===
-#### Largest prime factor
+## Largest prime factor
 
 Problem 3
 ===#
@@ -100,7 +100,7 @@ end
 LargestPrimeFactor(600851475143)
 
 #===
-#### Largest palindrome product
+## Largest palindrome product
 
 Problem 4
 ===#
@@ -113,7 +113,7 @@ Find the largest palindrome made from the product of two 3-digit numbers.
 
 #---
 function IsPalindrome(num1, num2)
-  product = string(num1 * num2)    
+  product = string(num1 * num2)
   return product == reverse(product)
 end
 
@@ -126,7 +126,7 @@ function MaxPalindrome_digits(num)
     max_num = parse(Int, repeat("9", num))
     product = 0
     answer = 0
-    
+
     for x = min_num:max_num
         for y = min_num:max_num
             product = x * y
@@ -142,7 +142,7 @@ end
 MaxPalindrome_digits(3)
 
 #===
-#### Smallest multiple
+## Smallest multiple
 
 Problem 5
 ===#
@@ -170,7 +170,7 @@ SmallestMult(20)
 lcm(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20)
 
 #===
-#### Sum square difference
+## Sum square difference
 
 Problem 6
 ===#
@@ -204,7 +204,7 @@ end
 SumSqDif(100)
 
 #===
-#### 10001st prime
+## 10001st prime
 
 Problem 7
 ===#
@@ -234,7 +234,7 @@ end
 Prime(10001)
 
 #===
-#### Largest product in a series
+## Largest product in a series
 
 Problem 8
 ===#
@@ -286,7 +286,7 @@ end
 GrtstProdofFive(x)
 
 #===
-#### Special Pythagorean triplet
+## Special Pythagorean triplet
 
 Problem 9
 ===#
@@ -319,7 +319,7 @@ end
 PythagTriple()
 
 #===
-#### Summation of primes
+## Summation of primes
 
 Problem 10
 ===#
@@ -347,7 +347,7 @@ end
 Prime2(2000000)
 
 #===
-#### Largest product in a grid
+## Largest product in a grid
 
 Problem 11
 ===#
@@ -421,7 +421,7 @@ function FourProd(array_2d)
                 v = y + z
                 product1 *= array_2d[h,y]         # search for up/down product
                 product2 *= transpose_array[h,y]  # search for left/right product
-                product3 *= array_2d[h,v]         # search for diagonal \ product 
+                product3 *= array_2d[h,v]         # search for diagonal \ product
                 product4 *= rotate_array[h,v]     # search for diagonal / product
             end
             max_product = max(product1, product2, product3, product4)
@@ -437,7 +437,7 @@ end
 FourProd(My2DArray)
 
 #===
-#### Highly divisible triangular number
+## Highly divisible triangular number
 
 Problem 12
 ===#
@@ -492,7 +492,7 @@ end
 TriangleDivisors(500)
 
 #===
-#### Large sum
+## Large sum
 
 Problem 13
 ===#
@@ -712,7 +712,7 @@ answer = sum(A)
 string(answer)[1:10]  # first ten digits
 
 #===
-#### Longest Collatz sequence
+## Longest Collatz sequence
 
 Problem 14
 ===#
@@ -764,7 +764,7 @@ end
 end
 
 #===
-#### Lattice paths
+## Lattice paths
 
 Problem 15
 ===#
@@ -807,7 +807,7 @@ end
 big(Int(Lattice(20,20)))
 
 #===
-#### Power digit sum
+## Power digit sum
 
 Problem 16
 ===#
@@ -832,7 +832,7 @@ end
 PowerDigit(1000)
 
 #===
-#### Number letter counts
+## Number letter counts
 
 Problem 17
 ===#
@@ -877,7 +877,7 @@ function LetterCounts(n)
     80 => "eighty",
     90 => "ninety",
     1000 => "onethousand")
-    
+
 ##   adds:
 ##   100, 200, 300...
 ##   101, 102, 103...
@@ -912,7 +912,7 @@ end
 sum(LetterCounts(x) for x = 1:1000)
 
 #===
-#### Maximum path sum I
+## Maximum path sum I
 
 Problem 18
 ===#
@@ -920,10 +920,10 @@ Problem 18
 #===
 By starting at the top of the triangle below and moving to adjacent numbers on the row below, the maximum total from top to bottom is 23.
 
-       3  
-      7 4  
-     2 4 6  
-    8 5 9 3  
+       3
+      7 4
+     2 4 6
+    8 5 9 3
 
 That is, 3 + 7 + 4 + 9 = 23.
 
@@ -981,8 +981,8 @@ function MaxPathSum(triangle)
             else
                 sums[row,col] = val + max(sums[row-1,col], sums[row-1,col-1])
             end
-        end    
-    end        
+        end
+    end
     return maximum(sums[end,1:end])
 end
 
@@ -990,7 +990,7 @@ end
 MaxPathSum(MakeTriangle())
 
 #===
-#### Maximum path sum II
+## Maximum path sum II
 
 Problem 67
 ===#
@@ -1040,7 +1040,7 @@ end
 MaxPathSum(MakeBigTriangle())
 
 #===
-#### Counting Sundays
+## Counting Sundays
 
 Problem 19
 ===#
@@ -1098,7 +1098,7 @@ end
 CountingSundays()
 
 #===
-#### Factorial digit sum
+## Factorial digit sum
 
 Problem 20
 ===#
@@ -1129,7 +1129,7 @@ end
 FactDigitSum(100)
 
 #===
-#### Amicable numbers
+## Amicable numbers
 
 Problem 21
 ===#
@@ -1177,7 +1177,7 @@ end
 sum(amicables)
 
 #===
-#### Names scores
+## Names scores
 
 Problem 22
 ===#
@@ -1215,7 +1215,7 @@ end
 NameScores()
 
 #===
-#### Non-abundant sums
+## Non-abundant sums
 
 Problem 23
 ===#
@@ -1258,7 +1258,7 @@ end
 @time AbundantSums()
 
 #===
-#### Lexicographic permutations
+## Lexicographic permutations
 
 Problem 24
 ===#
@@ -1278,7 +1278,7 @@ perm = nthperm(collect(0:9), 1000000)
 sum(x -> 10^(10 - x[1]) * x[2], enumerate(perm))
 
 #===
-#### 1000-digit Fibonacci number
+## 1000-digit Fibonacci number
 
 Problem 25
 ===#
@@ -1319,7 +1319,7 @@ end
 @time Fib_num_digits(1000)
 
 #===
-#### Reciprocal cycles
+## Reciprocal cycles
 
 Problem 26
 ===#
@@ -1343,7 +1343,7 @@ Find the value of d < 1000 for which 1/d contains the longest recurring cycle in
 ===#
 
 #---
-function ReciprocalCycles(n) 
+function ReciprocalCycles(n)
   seq_len = 0
   answer = 0
 
@@ -1351,7 +1351,7 @@ function ReciprocalCycles(n)
     remainders = zeros(Int64,i)
     value = 1
     len = 0
-  
+
     while value < i
       value *= 10
     end
@@ -1378,7 +1378,7 @@ end
 @time ReciprocalCycles(1000)
 
 #===
-#### Quadratic primes
+## Quadratic primes
 
 Problem 27
 ===#
@@ -1428,7 +1428,7 @@ end
 @time QuadraticPrimes()
 
 #===
-#### Number spiral diagonals
+## Number spiral diagonals
 
 Problem 28
 ===#
@@ -1462,7 +1462,7 @@ end
 @time NumSpiralDiag(1001)
 
 #===
-#### Consecutive prime sum
+## Consecutive prime sum
 
 Problem 50
 ===#
@@ -1513,7 +1513,7 @@ end
 @time ConsecutivePrimes(1000000)
 
 #===
-#### Distinct powers
+## Distinct powers
 
 Problem 29
 ===#
@@ -1521,21 +1521,21 @@ Problem 29
 #===
 Consider all integer combinations of ab for 2 ≤ a ≤ 5 and 2 ≤ b ≤ 5:
 
-2<sup>2</sup>=4, 
-2<sup>3</sup>=8, 
-2<sup>4</sup>=16, 
+2<sup>2</sup>=4,
+2<sup>3</sup>=8,
+2<sup>4</sup>=16,
 2<sup>5</sup>=32 <br />
-3<sup>2</sup>=9, 
-3<sup>3</sup>=27, 
-3<sup>4</sup>=81, 
+3<sup>2</sup>=9,
+3<sup>3</sup>=27,
+3<sup>4</sup>=81,
 3<sup>5</sup>=243 <br />
-4<sup>2</sup>=16, 
-4<sup>3</sup>=64, 
-4<sup>4</sup>=256, 
+4<sup>2</sup>=16,
+4<sup>3</sup>=64,
+4<sup>4</sup>=256,
 4<sup>5</sup>=1024 <br />
-5<sup>2</sup>=25, 
-5<sup>3</sup>=125, 
-5<sup>4</sup>=625, 
+5<sup>2</sup>=25,
+5<sup>3</sup>=125,
+5<sup>4</sup>=625,
 5<sup>5</sup>=3125
 
 If they are then placed in numerical order, with any repeats removed, we get the following sequence of 15 distinct terms:
