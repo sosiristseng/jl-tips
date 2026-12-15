@@ -10,7 +10,8 @@ Tips and tricks specific to the [Julia](https://docs.julialang.org/en/v1/) progr
 ## By me
 
 - [Gens Julia](https://gensjulia.pages.dev/), my Julia resource list adapted from `Julia.jl`.
-- [Julia tips](https://sosiristseng.github.io/jl-tips/), Julia tips and tricks collected by me.
+- [Julia tips](https://sosiristseng.github.io/jl-tips/), Julia tips and tricks I collected.
+- [Julia dataframes](https://sosiristseng.github.io/jl-dataframes/): DataFrame examples by Bogumił Kamiński.
 
 ## By others
 
